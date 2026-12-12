@@ -4,7 +4,7 @@ using AdventOfCode2026;
 var lines = File.ReadAllLines("input.txt");
 
 var stopwatch = new Stopwatch();
-ISolvable<long> day = new Day4();
+ISolvable<long> day = new Day5();
 stopwatch.Start();
 var res1 = await day.SolvePart1Async(lines);
 stopwatch.Stop();
