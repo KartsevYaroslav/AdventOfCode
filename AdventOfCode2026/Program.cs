@@ -3,7 +3,7 @@
 var lines = File.ReadAllLines("input.txt");
 
 var stopwatch = new Stopwatch();
-ISolvable<string> day = new Day7();
+ISolvable<string> day = new Day8();
 stopwatch.Start();
 var res1 = await day.SolvePart1Async(lines);
 stopwatch.Stop();
