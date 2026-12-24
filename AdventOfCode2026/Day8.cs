@@ -50,25 +50,25 @@ public class Day8 : ISolvable<string>
             if (index < seed.Length)
                 return seed[(int)index];
 
-            var (step, diff) = GetNeededSteps(index - seed.Length + 1);
-            index = step + step - diff - 2;
+            var indexWithoutSeed = index - seed.Length + 1;
+            var prevStep = GetNeededSteps(indexWithoutSeed);
+            var diff = (int)(indexWithoutSeed - (prevStep * prevStep + prevStep) / 2 - 1);
+            index = prevStep + prevStep - diff;
         }
     }
 
 
-    private static (int steps, int diff) GetNeededSteps(long c)
+    private static long GetNeededSteps(long c)
     {
-        var rPart = c * 2;
-        for (long i = 1; i < int.MaxValue; i++)
-        {
-            var lPart = i * i + i;
-            if (lPart < rPart)
-                continue;
+        if (c <= 0)
+            return 0;
 
-            var prev = i - 1;
-            return ((int)i, (int)(c - (prev * prev + prev) / 2) - 1);
-        }
-
-        throw new Exception();
+        var n = (long)((Math.Sqrt(8.0 * c + 1) - 1) / 2);
+        while (n * (n + 1) < 2 * c)
+            n++;
+        while (n > 1 && (n - 1) * n >= 2 * c)
+            n--;
+        
+        return n - 1;
     }
 }
