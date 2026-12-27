@@ -16,20 +16,30 @@ public static class Extensions
     {
         var array = arr[0].Select(_ => new T[arr.Length]).ToArray();
         for (var i = 0; i < arr.Length; i++)
-        {
-            for (var j = 0; j < arr[0].Length; j++)
-            {
-                array[j][i] = arr[i][j];
-            }
-        }
+        for (var j = 0; j < arr[0].Length; j++)
+            array[j][i] = arr[i][j];
 
         return array;
     }
 
-    public static int GetIndex<T>(this T[] array, int curIndex, int diff) => (curIndex + diff + array.Length) % array.Length;
+    public static int GetIndex<T>(this T[] array, int curIndex, int diff)
+        => (curIndex + diff + array.Length) % array.Length;
 
     public static char[][] ToCharArray(this string[] input) => input.Select(x => x.ToCharArray()).ToArray();
-    public static IEnumerable<Point> GetAllPoints(this char[][] map) => map.SelectMany((x, i) => x.Select((_, j) => new Point(i, j)));
+
+    public static (List<T> matched, List<T> notMatched) SplitBy<T>(this IEnumerable<T> source,
+        Func<T, bool> predicate)
+    {
+        var matched = new List<T>();
+        var notMatched = new List<T>();
+        foreach (var item in source)
+            (predicate(item) ? matched : notMatched).Add(item);
+
+        return (matched, notMatched);
+    }
+
+    public static IEnumerable<Point> GetAllPoints(this char[][] map)
+        => map.SelectMany((x, i) => x.Select((_, j) => new Point(i, j)));
 
     public static void Print(this char[][] input)
     {
@@ -67,7 +77,7 @@ public static class Extensions
             yield return (pos.i, pos.j - 1);
         if (pos.i < input.Length - 1 && pos.j < input[0].Length - 1)
             yield return (pos.i + 1, pos.j + 1);
-        if (pos is {i: > 0, j: > 0})
+        if (pos is { i: > 0, j: > 0 })
             yield return (pos.i - 1, pos.j - 1);
         if (pos.i < input.Length - 1 && pos.j > 0)
             yield return (pos.i + 1, pos.j - 1);
@@ -87,15 +97,25 @@ public static class Extensions
         yield return (pos.i - 1, pos.j + 1);
     }
 
+    public static IEnumerable<Point> GetDirectNeighbours(this Point pos)
+    {
+        yield return (pos.X + 1, pos.Y);
+        yield return (pos.X, pos.Y + 1);
+        yield return (pos.X - 1, pos.Y);
+        yield return (pos.X, pos.Y - 1);
+    }
+
+
     public static Point Move(this Point p, int dx, int dy) => new(p.X + dx, p.Y + dy);
     public static Point Move(this Point p, (int dx, int dy) diff) => new(p.X + diff.dx, p.Y + diff.dy);
+
     public static long GetDistance(this Point p, Point other)
     {
         var pow = Math.Pow(p.X - other.X, 2) +
                   Math.Pow(p.Y - other.Y, 2);
         return (long)Math.Sqrt(pow);
     }
-    
+
     public static long GetAreaIncluded(this Rectangle r)
         => (r.LeftTop.GetDistance(r.RightTop) + 1) * (r.LeftTop.GetDistance(r.LeftBottom) + 1);
 }
