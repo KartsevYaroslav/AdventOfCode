@@ -7,7 +7,10 @@ public class Day12 : ISolvable<long>
 
     public long SolvePart1(string[] input)
     {
-        var rooms = string.Join("\n", input).Trim().Split("\n\n\n")
+        var rooms = string
+            .Join("\n", input)
+            .Trim()
+            .Split("\n\n\n")
             .Select(x => x.Split("\n\n"))
             .Select(x => (
                 Name: x[0].Split('"')[1][0],
@@ -15,7 +18,8 @@ public class Day12 : ISolvable<long>
                 Mundane: x[2].Split('\n').ToCharArray()))
             .ToList();
 
-        var freeCell = Direction.AllDirect
+        var freeCell = Direction
+            .AllDirect
             .SelectMany(_ => Direction.AllDirect, (from, to) => (from, to))
             .Where(x => x.from != x.to)
             .ToDictionary(x => x, _ => 0L);
@@ -49,7 +53,9 @@ public class Day12 : ISolvable<long>
                 var cell = cells[map.At(cur)];
 
                 if (doors.TryGetValue(cur, out var side) && cell.TryGetValue((enter, side), out var lastWeight))
-                    result[(startSide, side)] = Math.Min(turns + lastWeight, result.GetValueOrDefault((startSide, side), long.MaxValue));
+                    result[(startSide, side)] = Math.Min(
+                        turns + lastWeight,
+                        result.GetValueOrDefault((startSide, side), long.MaxValue));
 
                 foreach (var next in map.GetDirectNeighbours(cur))
                     if (cell.TryGetValue((enter, next - cur), out var weight))
