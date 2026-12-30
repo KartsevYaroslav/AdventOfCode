@@ -2,7 +2,7 @@
 
 var lines = File.ReadAllLines("input.txt");
 
-ISolvable<long> day = new Day11();
+ISolvable<long> day = new Day12();
 var start = Stopwatch.GetTimestamp();
 var res1 = await day.SolvePart1Async(lines);
 var elapsed = Stopwatch.GetElapsedTime(start);
